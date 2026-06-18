@@ -1,0 +1,18 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+// Ini adalah jadual (table) dalam database kita
+model Order {
+  id          Int      @id @default(autoincrement())
+  tableNo     String
+  customer    String
+  foodItem    String
+  isCompleted Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}
